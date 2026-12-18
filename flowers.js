@@ -534,10 +534,15 @@
         skyPx(p.x, p.y - 2, SPARKR[1]); skyPx(p.x, p.y + 2, SPARKR[1]);
       }
     }
-    if (fade < 1) {                                  // pixel dissolve-in
+    if (fade < 1) {                                  // reveal the bouquet in layers: wrap, stems, then blooms
       for (var y = 0; y < lh; y++) {
         for (var x = 0; x < lw; x++) {
-          if ((BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16 > fade) out32[y * lw + x] = DARK;
+          var c = y * lw + x, id = bufId[c], amount;
+          if (id >= 200) amount = clamp(fade / 0.30, 0, 1);                    // bouquet wrapping and handle
+          else if ((id >= 60 && id < 90) || id === ID_SPRIG) amount = clamp((fade - 0.30) / 0.32, 0, 1); // stems and leaves
+          else if ((id >= 10 && id < 60) || id === ID_STAMEN || id === ID_FILLER) amount = clamp((fade - 0.62) / 0.38, 0, 1); // flowers and petals
+          else amount = clamp(fade / 0.22, 0, 1);                              // night sky
+          if ((BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16 > amount) out32[c] = DARK;
         }
       }
     }
@@ -615,7 +620,7 @@
     if (now - lastFrame < 1000 / FPS - 1) return;
     lastFrame = now;
     var elapsed = Math.max(0, (now - startTime) / 1000);
-    var f = clamp(elapsed / 1.6, 0, 1);
+    var f = clamp(elapsed / 3.6, 0, 1);
     renderFrame(elapsed, f);
   }
 
