@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4f7">
+  <title>A little something for you</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="screen">
+    <section class="lock-card" aria-labelledby="lock-title">
+      <div class="lock-icon" aria-hidden="true">♡</div>
+      <div class="eyebrow">To show po how I care about you :))</div>
+      <h1 id="lock-title">Kailan tayo nagkakilala?</h1>
+      <p class="sub">Enter the date as MM/DD/YY</p>
+      <div class="dots" id="dots" aria-label="0 of 6 digits entered"></div>
+      <p id="error" class="error" aria-live="polite"></p>
+      <div class="keypad" aria-label="Numeric passcode keypad">
+        <button class="key" data-digit="1">1</button><button class="key" data-digit="2">2<small>ABC</small></button><button class="key" data-digit="3">3<small>DEF</small></button>
+        <button class="key" data-digit="4">4<small>GHI</small></button><button class="key" data-digit="5">5<small>JKL</small></button><button class="key" data-digit="6">6<small>MNO</small></button>
+        <button class="key" data-digit="7">7<small>PQRS</small></button><button class="key" data-digit="8">8<small>TUV</small></button><button class="key" data-digit="9">9<small>WXYZ</small></button>
+        <button class="key action" id="delete" aria-label="Delete last digit">Delete</button><button class="key" data-digit="0">0</button><button class="key action" id="clear">Clear</button>
+      </div>
+      <div class="lock-foot">Chat moko pag d mo alam wahahaha</div>
+    </section>
+  </main>
+  <div class="floating-flowers" aria-hidden="true">
+    <span class="float-flower flower-one">✿</span><span class="float-flower flower-two">✿</span>
+    <span class="float-flower flower-three">❀</span><span class="float-flower flower-four">✿</span>
+    <span class="float-flower flower-five">❀</span><span class="float-flower flower-six">✿</span>
+    <span class="float-flower flower-seven">🌸</span><span class="float-flower flower-eight">🌷</span>
+    <span class="float-flower flower-nine">♡</span><span class="float-flower flower-ten">🌼</span>
+    <span class="float-flower flower-eleven">✿</span><span class="float-flower flower-twelve">♡</span>
+    <span class="float-flower flower-thirteen">🌸</span><span class="float-flower flower-fourteen">❀</span>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>

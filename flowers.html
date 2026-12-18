@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10061f">
+  <title>Flowers for you · Nocturnal lily garden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="lily-page">
+  <main id="gift">
+    <h1 class="sr-only">Flowers for you</h1>
+    <nav class="tabs" id="personal-tabs" aria-label="Personal notes">
+      <a class="tab" href="apology.html">Apology letter</a>
+      <a class="tab" href="thank-you.html">A thank you letter</a>
+      <a class="tab active" aria-current="page" href="flowers.html">Flowers for you</a>
+    </nav>
+    <button class="tab-toggle" id="toggle-tabs" type="button" aria-controls="personal-tabs" aria-expanded="true">Hide tabs</button>
+    <section class="flower-music-picker" id="music-picker" aria-labelledby="music-heading">
+      <div class="picker-flowers" aria-hidden="true"><span>✿</span><span>❀</span><span>♡</span><span>🌸</span><span>✿</span><span>🌷</span><span>♡</span><span>❀</span></div>
+      <div class="picker-card">
+        <div class="lock-icon" aria-hidden="true">♡</div>
+        <div class="eyebrow">A melody for your bouquet</div>
+        <h2 id="music-heading">Pick a song</h2>
+        <p>Pili ka song para background music :DD</p>
+        <div class="song-choices">
+          <button class="song-choice" data-song="pahintulot"><span>✦</span><strong>Pahintulot</strong><small>Shirebound</small></button>
+          <button class="song-choice" data-song="ikaw-at-ako"><span>♡</span><strong>Ikaw at Ako</strong><small>Johnoy Danao</small></button>
+          <button class="song-choice" data-song="panata"><span>☾</span><strong>Panata</strong><small>Tothapi</small></button>
+          <button class="song-choice" data-song="celeste"><span>✧</span><strong>Celeste</strong><small>Tothaphi</small></button>
+          <button class="song-choice" data-song="solomon"><span>❀</span><strong>Solomon</strong><small>Munimuni · Clara Benin</small></button>
+        </div>
+      </div>
+    </section>
+    <div id="wrap">
+      <canvas id="stage" role="img" aria-label="A pixel-art bouquet of pink lilies wrapped in cream paper and tied with a pink ribbon bow, under a night sky with a moon and twinkling stars"></canvas>
+    </div>
+    <p class="lily-caption">A little bouquet, just for you ♡</p>
+    <div class="flower-player" id="flower-player" hidden>
+      <span id="current-song">Playing your song</span>
+      <button id="toggle-song" type="button" aria-label="Pause music">Ⅱ Pause</button>
+      <button id="change-song" type="button">Change song</button>
+      <button id="hide-player" type="button">Hide</button>
+    </div>
+    <button class="player-reopen" id="show-player" type="button" hidden>♪ Now playing</button>
+    <audio id="selected-song" preload="none"></audio>
+  </main>
+  <script src="flowers.js"></script>
+</body>
+</html>
