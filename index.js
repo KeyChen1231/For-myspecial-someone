@@ -1,6 +1,8 @@
 (() => {
-  // Enter 10/25/26 on the numeric keypad as MMDDYY: 102526.
-  const passcode = '102526';
+  // Two accepted passcodes, both entered as MMDDYY:
+  // 102526 = 10/25/26, 102626 = 10/26/26
+  const passcodes = ['102526', '102626'];
+  const passcodeLength = 6;
   const entered = [];
   const wrongMessages = [
     'Di mo alam kailan tayo nagkakilala? 😠',
@@ -18,23 +20,23 @@
   const error = document.querySelector('#error');
 
   function renderDots() {
-    dots.replaceChildren(...passcode.split('').map((_, index) => {
+    dots.replaceChildren(...Array.from({ length: passcodeLength }, (_, index) => {
       const dot = document.createElement('span');
       dot.className = `dot${index < entered.length ? ' filled' : ''}`;
       dot.setAttribute('aria-hidden', 'true');
       return dot;
     }));
-    dots.setAttribute('aria-label', `${entered.length} of ${passcode.length} digits entered`);
+    dots.setAttribute('aria-label', `${entered.length} of ${passcodeLength} digits entered`);
   }
 
   function addDigit(digit) {
     if (unlocking) return;
-    if (entered.length >= passcode.length) return;
+    if (entered.length >= passcodeLength) return;
     error.textContent = '';
     entered.push(digit);
     renderDots();
-    if (entered.length === passcode.length) {
-      if (entered.join('') === passcode) {
+    if (entered.length === passcodeLength) {
+      if (passcodes.includes(entered.join(''))) {
         unlocking = true;
         try { sessionStorage.setItem('notePageArrival', 'yes'); } catch (_) {}
         window.location.href = 'apology.html';
